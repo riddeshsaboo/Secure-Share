@@ -1,69 +1,53 @@
-import { useState } from "react";
-import { Card } from "./components/Card";
+import { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
+
 import { Navbar } from "./components/Navbar";
 import Upload from "./components/Upload";
 import LocalShare from "./components/LocalShare";
 import Drive from "./components/Drive";
-import About from "./components/About";
-import Contact from "./components/Contact";
 import Auth from "./components/Auth";
-import "./App.css";
+import { Card } from "./components/Card";
+import Dashboard from "./components/Dashboard";
 
 function App() {
-  const [active, setActive] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
+  useEffect(() => {
+    // Check initial auth state
+    const token = localStorage.getItem("token");
+    if (token) setIsLoggedIn(true);
+  }, []);
+
   return (
-    <div className="app">
-      <Navbar setActive={setActive} isLoggedIn={isLoggedIn} />
+    <BrowserRouter>
+      <div className="app-container">
+        <Toaster position="top-right" toastOptions={{
+          style: {
+            background: '#1e293b',
+            color: '#fff',
+            border: '1px solid rgba(255,255,255,0.1)'
+          }
+        }} />
+        <Navbar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
 
-      <div className="cards">
-        <Card
-          heading="Link based file Sharing"
-          desc="Upload files & share via link"
-          color="blue"
-          onClick={() => setActive("upload")}
-        />
-
-        <Card
-          heading="Local file sharing"
-          desc="Share files on same WiFi network"
-          color="orange"
-          onClick={() => setActive("local")}
-        />
-
-        <Card
-          heading="Drive"
-          desc="Store & access files anytime"
-          color="blue"
-          onClick={() => setActive("drive")}
-        />
+        <div className="main-content">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/upload" element={<Upload />} />
+            <Route path="/local" element={<LocalShare />} />
+            <Route 
+              path="/drive" 
+              element={isLoggedIn ? <Drive /> : <Navigate to="/auth" />} 
+            />
+            <Route 
+              path="/auth" 
+              element={<Auth setIsLoggedIn={setIsLoggedIn} />} 
+            />
+          </Routes>
+        </div>
       </div>
-
-      <div className="content-box">
-        {!active && (
-          <div className="placeholder">
-            <h2>Select a feature to get started</h2>
-          </div>
-        )}
-
-        {active === "upload" && <Upload />}
-        {active === "local" && <LocalShare />}
-
-        {active === "drive" &&
-          (isLoggedIn ? (
-            <Drive />
-          ) : (
-            <h2>Please login to access Drive</h2>
-          ))}
-
-        {active === "about" && <About />}
-        {active === "contact" && <Contact />}
-        {active === "auth" && (
-          <Auth setIsLoggedIn={setIsLoggedIn} setActive={setActive} />
-        )}
-      </div>
-    </div>
+    </BrowserRouter>
   );
 }
 

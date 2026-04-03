@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
 const fileRoutes = require("./routes/fileRoutes");
+const chatRoutes = require("./routes/chatRoutes");
 
 const app = express();
 
@@ -16,6 +17,7 @@ require("./config/db");
 // Routes
 // Note: We mount fileRoutes to / because it contains both /api endpoints and the /f/:code endpoint
 app.use("/api", authRoutes);
+app.use("/api", chatRoutes);
 app.use("/", fileRoutes);
 
 const PORT = process.env.PORT || 5000;

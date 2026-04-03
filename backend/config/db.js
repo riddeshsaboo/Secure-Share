@@ -13,6 +13,18 @@ db.connect((err) => {
     process.exit(1);
   }
   console.log("✅ MySQL Connected");
+
+  const createChatsTable = `
+    CREATE TABLE IF NOT EXISTS local_chats (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      sender_name VARCHAR(100) DEFAULT 'Anonymous',
+      message TEXT NOT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `;
+  db.query(createChatsTable, (err) => {
+    if (err) console.error("❌ Error creating local_chats table:", err.message);
+  });
 });
 
 module.exports = db;
