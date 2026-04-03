@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4f6df5;
+  color: white;
+  padding: 15px 30px;
+}
+
+.nav-left h2 {
+  cursor: pointer;
+  margin: 0;
+}
+
+.nav-right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-right span {
+  cursor: pointer;
+}
+
+.nav-right button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  background: white;
+  color: #4f6df5;
+  cursor: pointer;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 20px;
+}
+
+/* CONTENT BOX */
+.content-box {
+  margin: 20px;
+  padding: 40px;
+  min-height: 300px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* PLACEHOLDER */
+.placeholder {
+  text-align: center;
+  color: #666;
+}
+
+.placeholder h2 {
+  margin-bottom: 10px;
+}
+
+.content-box {
+  margin: 20px;
+  padding: 40px;
+  min-height: 300px;
+  background: #f8f9fb;
+  border-radius: 15px;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

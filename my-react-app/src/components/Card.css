@@ -1,0 +1,47 @@
+.card-container {
+  padding: 10px;
+}
+
+.card {
+  border-radius: 16px;
+  padding: 20px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.card.blue {
+  background: linear-gradient(135deg, #667eea, #5a67d8);
+}
+
+.card.orange {
+  background: linear-gradient(135deg, #f6ad55, #ed8936);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.card-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.card button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: white;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}

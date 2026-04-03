@@ -1,0 +1,14 @@
+.nav-right button {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background: white;
+  color: #4f6df5;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-right button:hover {
+  background: #e0e7ff;
+}
