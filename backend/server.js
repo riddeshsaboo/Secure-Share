@@ -10,12 +10,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Load modules
-// DB is automatically connected when required in routes/db.js
 require("./config/db");
 
-// Routes
-// Note: We mount fileRoutes to / because it contains both /api endpoints and the /f/:code endpoint
 app.use("/api", authRoutes);
 app.use("/api", chatRoutes);
 app.use("/", fileRoutes);

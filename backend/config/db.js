@@ -9,10 +9,10 @@ const db = mysql.createConnection({
 
 db.connect((err) => {
   if (err) {
-    console.error("❌ DB Error:", err.message);
+    console.error("DB Error:", err.message);
     process.exit(1);
   }
-  console.log("✅ MySQL Connected");
+  console.log("MySQL Connected");
 
   const createChatsTable = `
     CREATE TABLE IF NOT EXISTS local_chats (
@@ -23,7 +23,7 @@ db.connect((err) => {
     )
   `;
   db.query(createChatsTable, (err) => {
-    if (err) console.error("❌ Error creating local_chats table:", err.message);
+    if (err) console.error("Error creating local_chats table:", err.message);
   });
 });
 
